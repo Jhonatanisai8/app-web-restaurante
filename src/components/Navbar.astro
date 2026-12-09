@@ -1,0 +1,109 @@
+---
+const navLinks = [
+  { label: 'Inicio', href: '#inicio' },
+  { label: 'La Carta', href: '#carta' },
+  { label: 'Experiencia', href: '#experiencia' },
+  { label: 'Ubicación', href: '#ubicacion' },
+];
+---
+
+<header
+  id="navbar"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent"
+>
+  <nav class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+    <!-- Logo tipográfico -->
+    <a
+      href="#inicio"
+      class="font-serif text-xl md:text-2xl tracking-[0.18em] uppercase text-ink hover:text-gold transition-colors duration-300"
+    >
+      Brasa <span class="text-accent">&amp;</span> Origen
+    </a>
+
+    <!-- Enlaces centrales (Desktop) -->
+    <ul class="hidden md:flex items-center gap-10">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="text-xs uppercase tracking-[0.2em] text-ink/80 hover:text-ink transition-colors duration-300"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- CTA + Mobile Toggle -->
+    <div class="flex items-center gap-4">
+      <a
+        href="#reservar"
+        class="hidden sm:inline-flex items-center justify-center rounded-full bg-accent hover:bg-accent-hover text-ink text-xs uppercase tracking-[0.16em] font-medium px-6 py-2.5 transition-all duration-300 hover:shadow-lg hover:shadow-accent/20"
+      >
+        Reservar Mesa
+      </a>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Abrir menú"
+        class="md:hidden p-2 text-ink/80 hover:text-ink transition-colors"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menú móvil -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden bg-bg/95 backdrop-blur-lg border-t border-ink/10 px-6 py-6 space-y-4"
+  >
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        class="block text-sm uppercase tracking-[0.2em] text-ink/80 hover:text-ink py-2"
+      >
+        {link.label}
+      </a>
+    ))}
+    <a
+      href="#reservar"
+      class="block text-center rounded-full bg-accent hover:bg-accent-hover text-ink text-xs uppercase tracking-[0.16em] font-medium px-6 py-3 mt-4 transition-all duration-300"
+    >
+      Reservar Mesa
+    </a>
+  </div>
+</header>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  const handleScroll = () => {
+    if (!navbar) return;
+    if (window.scrollY > 32) {
+      navbar.classList.add('bg-bg/80', 'backdrop-blur-md', 'border-ink/10');
+      navbar.classList.remove('border-transparent');
+    } else {
+      navbar.classList.remove('bg-bg/80', 'backdrop-blur-md', 'border-ink/10');
+      navbar.classList.add('border-transparent');
+    }
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+
+  mobileBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+    });
+  });
+</script>

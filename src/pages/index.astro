@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import SignatureDishes from '../components/SignatureDishes.astro';
+import StorySection from '../components/StorySection.astro';
+import ReservationCTA from '../components/ReservationCTA.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="BRASA & ORIGEN — Cocina de Autor"
+  description="Alta cocina a las brasas, insumos de estación y maridaje de autor en un ambiente íntimo y contemporáneo."
+>
+  <Navbar />
+  <main>
+    <Hero />
+    <SignatureDishes />
+    <StorySection />
+    <ReservationCTA />
+  </main>
+  <Footer />
+</Layout>

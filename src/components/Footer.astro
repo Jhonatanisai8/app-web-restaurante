@@ -1,0 +1,25 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-bg border-t border-ink/10 py-12 px-6 md:px-10">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <a
+      href="#inicio"
+      class="font-serif text-lg tracking-[0.18em] uppercase text-ink"
+    >
+      Brasa <span class="text-accent">&amp;</span> Origen
+    </a>
+
+    <div class="flex items-center gap-8 text-xs uppercase tracking-[0.18em] text-ink-muted">
+      <a href="#carta" class="hover:text-ink transition-colors duration-300">La Carta</a>
+      <a href="#experiencia" class="hover:text-ink transition-colors duration-300">Experiencia</a>
+      <a href="#ubicacion" class="hover:text-ink transition-colors duration-300">Ubicación</a>
+      <a href="#reservar" class="hover:text-ink transition-colors duration-300">Reservar</a>
+    </div>
+
+    <p class="text-xs text-ink-muted font-light">
+      © {year} Brasa &amp; Origen. Todos los derechos reservados.
+    </p>
+  </div>
+</footer>
